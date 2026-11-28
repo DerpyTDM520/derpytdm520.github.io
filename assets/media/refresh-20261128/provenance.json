@@ -1,0 +1,215 @@
+{
+  "release": "2026-11-28 runtime showcase",
+  "conversion": "Original screenshots, full composition retained. WebP resize only.",
+  "assets": [
+    {
+      "name": "agent-hub.webp",
+      "group": "agent",
+      "capture_date": "2026-11-18",
+      "source_dimensions": [
+        1440,
+        1000
+      ],
+      "web_dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "original runtime interface capture",
+      "bytes": 67588,
+      "sha256": "ff0c4ed1f0ddad4eaf98dfb07427e5b19d0e955e9e86fbe4968767c36f758d2b"
+    },
+    {
+      "name": "agent-models.webp",
+      "group": "agent",
+      "capture_date": "2026-11-18",
+      "source_dimensions": [
+        1440,
+        1000
+      ],
+      "web_dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "original runtime interface capture",
+      "bytes": 68070,
+      "sha256": "ecf8a5fa871cc1e2a5bc9c288f916e39c10903187aaee325077cb4193b2dca0c"
+    },
+    {
+      "name": "agent-content.webp",
+      "group": "agent",
+      "capture_date": "2026-11-18",
+      "source_dimensions": [
+        1440,
+        1000
+      ],
+      "web_dimensions": [
+        1440,
+        1000
+      ],
+      "kind": "original runtime interface capture",
+      "bytes": 67118,
+      "sha256": "cd4599314dc749e147b20269f667a228313ee4416124bc2062e4a5684d9016e5"
+    },
+    {
+      "name": "hd2d-home.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 215396,
+      "sha256": "c2d2ac0250947cbcb59839f278f033f3416b75c64d5bd27da3db6ecb4cc5c6c2"
+    },
+    {
+      "name": "hd2d-street.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 213344,
+      "sha256": "f8d08dab2b3ea681bdee4557c6f8e0b049d6cafc3fac3f6dbd129a77d82fddc6"
+    },
+    {
+      "name": "hd2d-plaza.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 284798,
+      "sha256": "2e11f69d4bd3a8159308f1c8045cc918aa4edb90228354c79be20b1d1b55c14b"
+    },
+    {
+      "name": "hd2d-dock.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 209582,
+      "sha256": "f41452c35029ceaa24521566b47696cb8925d3113e4e63451718c7114fb9f100"
+    },
+    {
+      "name": "hd2d-mist.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 189452,
+      "sha256": "653ce40e49440ffdc49b891dbfcaa679217ca3d0c66d5544f454fdbe4fd7c41a"
+    },
+    {
+      "name": "hd2d-canyon.webp",
+      "group": "map",
+      "capture_date": "2026-11-26",
+      "source_dimensions": [
+        1600,
+        900
+      ],
+      "web_dimensions": [
+        1600,
+        900
+      ],
+      "kind": "native engine screenshot",
+      "bytes": 327396,
+      "sha256": "590b1ee0b17e1e63db404baf19a407f561209a0e3230b2acdfd2743d3f68c358"
+    },
+    {
+      "name": "zombie-defense.webp",
+      "group": "shooter",
+      "capture_date": "2026-11-28",
+      "source_dimensions": [
+        2560,
+        1440
+      ],
+      "web_dimensions": [
+        1920,
+        1080
+      ],
+      "kind": "packaged Windows runtime screenshot",
+      "bytes": 201512,
+      "sha256": "7b1afc00263aa47ca7d887c9d4d63d3326bfbf0b3353bc1008238db9af517a57"
+    },
+    {
+      "name": "zombie-valve.webp",
+      "group": "shooter",
+      "capture_date": "2026-11-28",
+      "source_dimensions": [
+        2560,
+        1440
+      ],
+      "web_dimensions": [
+        1920,
+        1080
+      ],
+      "kind": "packaged Windows runtime screenshot",
+      "bytes": 184474,
+      "sha256": "379f0e49cdf79ac7cf3c87119e98f090513a52af9ce31454e93a63975fc74895"
+    },
+    {
+      "name": "zombie-pressure.webp",
+      "group": "shooter",
+      "capture_date": "2026-11-28",
+      "source_dimensions": [
+        2560,
+        1440
+      ],
+      "web_dimensions": [
+        1920,
+        1080
+      ],
+      "kind": "packaged Windows runtime screenshot",
+      "bytes": 119398,
+      "sha256": "736d33234f80819d43893847a0304dcb24a241ac2c695fce66244272b2a836f6"
+    },
+    {
+      "name": "zombie-boss.webp",
+      "group": "shooter",
+      "capture_date": "2026-11-28",
+      "source_dimensions": [
+        2560,
+        1440
+      ],
+      "web_dimensions": [
+        1920,
+        1080
+      ],
+      "kind": "packaged Windows runtime screenshot",
+      "bytes": 168234,
+      "sha256": "3278e7931826d5508abbe83dc8a1eb9996ef7ea0b50aa354c48ed3b4c159cab4"
+    }
+  ],
+  "scope": "Portfolio evidence only; not a distribution build or commercial rights certification."
+}
