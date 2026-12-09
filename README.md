@@ -22,3 +22,7 @@ The V11 light-field presentation in `assets/portfolio-v11.css` and `assets/portf
 
 ## Cinematic presentation
 The native HTML/CSS implementation follows the approved cinematic portfolio concept. Three project panels and selected cards link to authentic recordings. Decorative background artwork is separated from project evidence and credited on `asset-credits.html#cinematic-art`. Existing media files remain unchanged.
+
+## December 2026 refinement
+
+The seven content pages use the shared editorial refinement stylesheet assets/portfolio-polish-20261209.css. Public case titles, accessible descriptions, the legacy redirect, and provenance labels have been normalized without changing evidence media or their original destinations. Legacy URLs and names embedded in original recordings are not covered by text anonymization.
