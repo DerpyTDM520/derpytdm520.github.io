@@ -28,12 +28,12 @@
 
 @keyframes pulseBeacon20 {
   0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 242, 214, 0.7); }
-  50% { opacity: 0.75; transform: scale(1.18); box-shadow: 0 0 0 7px rgba(94, 242, 214, 0); }
+  50% { opacity: 0.75; transform: scale(1.06); box-shadow: 0 0 0 7px rgba(94, 242, 214, 0); }
 }
 
 @keyframes floatSlow20 {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-3px); }
 }
 
 :root {
@@ -93,7 +93,7 @@ body.edition16 {
   top: -16vh;
   left: -10vw;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(94, 242, 214, 0.18) 48%, transparent 72%);
-  animation: auroraDrift20 22s ease-in-out infinite;
+  animation: auroraDrift20 58s ease-in-out infinite;
 }
 .aurora-orb20--b {
   width: 48vw;
@@ -103,7 +103,7 @@ body.edition16 {
   top: 28vh;
   right: -12vw;
   background: radial-gradient(circle, rgba(139, 92, 246, 0.34), rgba(56, 189, 248, 0.15) 52%, transparent 74%);
-  animation: auroraDriftAlt20 26s ease-in-out infinite;
+  animation: auroraDriftAlt20 64s ease-in-out infinite;
 }
 .aurora-orb20--c {
   width: 44vw;
@@ -113,7 +113,7 @@ body.edition16 {
   bottom: -14vh;
   left: 24vw;
   background: radial-gradient(circle, rgba(240, 210, 156, 0.24), rgba(94, 242, 214, 0.14) 50%, transparent 74%);
-  animation: auroraDrift20 30s ease-in-out infinite reverse;
+  animation: auroraDrift20 70s ease-in-out infinite reverse;
 }
 .cursor-halo20 {
   position: fixed;
@@ -178,7 +178,7 @@ body.edition16 .nav16 .signature16 .brand-mark {
   height: 10px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ffffff, var(--v20-jade) 55%, var(--v20-cyan));
-  animation: pulseBeacon20 2.8s ease-in-out infinite;
+  animation: pulseBeacon20 7s ease-in-out infinite;
   flex: none;
 }
 body.edition16 .nav16 nav a {
@@ -278,7 +278,7 @@ body.edition16 .nav16 .language:hover {
   height: 7px;
   border-radius: 50%;
   background: var(--v20-jade);
-  animation: pulseBeacon20 2.2s ease-in-out infinite;
+  animation: pulseBeacon20 6s ease-in-out infinite;
 }
 #show18 .lang-tag20 {
   display: inline-block;
@@ -296,7 +296,7 @@ body.edition16 .nav16 .language:hover {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
-  animation: shimmerText20 8s ease-in-out infinite;
+  animation: shimmerText20 22s ease-in-out infinite;
   filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.55));
 }
 #show18 .actions18 a {
@@ -369,7 +369,7 @@ body.edition16 .nav16 .language:hover {
   border-color: var(--v20-jade);
   color: var(--v20-jade);
   background: rgba(14, 48, 56, 0.9);
-  transform: scale(1.06);
+  transform: scale(1.025);
   box-shadow: 0 0 16px rgba(94, 242, 214, 0.35);
 }
 #show18 .picks18 button span {
@@ -397,7 +397,7 @@ body.edition16 .nav16 .language:hover {
 .reveal20 {
   opacity: 0;
   transform: translate3d(0, 32px, 0) scale(0.975);
-  filter: blur(4px);
+  filter: none;
   transition:
     opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
@@ -451,7 +451,7 @@ body.edition16 .validation-row {
     pointer-events: none;
     z-index: 3;
     transition: opacity 0.32s ease;
-    animation: spinBorder20 4.5s linear infinite;
+    animation: spinBorder20 14s linear infinite;
   }
   body.edition16 :is(.door20, .item16, .pub-card20):hover::before {
     opacity: 1;
@@ -461,7 +461,7 @@ body.edition16 .validation-row {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
   }
   body.edition16 :is(.door20, .item16):hover {
-    transform: perspective(900px) rotateX(var(--rx20, 0deg)) rotateY(var(--ry20, 0deg)) translateY(-6px) !important;
+    transform: perspective(900px) rotateX(var(--rx20, 0deg)) rotateY(var(--ry20, 0deg)) translateY(-3px) !important;
     border-color: rgba(94, 242, 214, 0.55) !important;
     box-shadow:
       0 22px 48px rgba(0, 0, 0, 0.58),
@@ -497,7 +497,7 @@ body.edition16 .media-figure .zoom-trigger::after {
     transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
   }
   body.edition16 .item16:hover .pic16 img {
-    transform: scale(1.065);
+    transform: scale(1.025);
   }
   body.edition16 .item16:hover .pic16.pic-mat20 img,
   body.edition16 .item16:hover .pic16.pic-globe20 img {
@@ -542,7 +542,7 @@ body.edition16 .media-figure .zoom-trigger::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerText20 9s ease-in-out infinite;
+  animation: shimmerText20 24s ease-in-out infinite;
 }
 .intro20-edu {
   margin: 8px 0 0;
@@ -803,7 +803,7 @@ body.edition16 .cover16 h1 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
-  animation: shimmerText20 9s ease-in-out infinite;
+  animation: shimmerText20 24s ease-in-out infinite;
 }
 .filter-bar20 {
   display: flex;
@@ -1102,3 +1102,11 @@ body.edition16 .v11-back-top:hover {
     bottom: 14px !important;
   }
 }
+
+#show18 .scene18:not(.globe19) .terrain19{display:none!important}
+#show18 .globe19 .screen18{isolation:isolate;overflow:hidden}
+#show18 .globe19 .terrain19{z-index:-1;opacity:.78!important;filter:none;mask-image:linear-gradient(90deg,transparent 0%,#0002 35%,black 64%),linear-gradient(0deg,transparent 4%,black 26%,black 60%,transparent 85%);mask-composite:intersect}
+#show18 .globe19 video{z-index:1;background:#06090e}
+#show18 :is(.s0,.s2) .screen18:after{background:linear-gradient(90deg,#04090ee8,transparent 74%),linear-gradient(0deg,#06090ed9,transparent 36%)}
+@media(max-width:700px){#show18 .globe19 .terrain19{mask-image:linear-gradient(transparent 24%,black 54%,transparent 99%)}#show18 :is(.s0,.s2) .screen18:after{display:none}}
+@media(prefers-reduced-motion:reduce){body.edition16 *,body.edition16 *:before,body.edition16 *:after{animation:none!important;transition:none!important}.ambient20{display:none}}

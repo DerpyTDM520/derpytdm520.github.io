@@ -40,14 +40,14 @@ if(ctx){
   const dpr=Math.min(devicePixelRatio||1,1.6);
   bg.width=Math.round(bw*dpr);bg.height=Math.round(bh*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=bw<700?40:82;
+  const count=bw<700?30:60;
   nodes=Array.from({length:count},(_,i)=>({
    x:((i*137.508)%100)/100*bw,
    y:((i*73.137+17)%100)/100*bh,
-   vx:((i%7)-3)*.11,
-   vy:(((i*3)%7)-3)*.11-.05,
+   vx:((i%7)-3)*.031,
+   vy:(((i*3)%7)-3)*.031-.012,
    r:.9+(i%4)*.48,
-   a:.32+(i%5)*.12,
+   a:.23+(i%5)*.08,
    hue:i%3===0?'gold':i%3===1?'cyan':'jade',
    phase:i*.85
   }));
@@ -59,7 +59,7 @@ if(ctx){
   if(last && now-last<22)return;
   const dt=last?Math.min(40,now-last)/16:1;last=now;
   ctx.clearRect(0,0,bw,bh);
-  const t=now*.001;
+  const t=now*.00032;
   const linkDist=bw<700?92:138;
   const mouseDist=185;
 
@@ -71,7 +71,7 @@ if(ctx){
     const d2=dx*dx+dy*dy;
     if(d2<mouseDist*mouseDist&&d2>9){
      const d=Math.sqrt(d2);
-     const pull=(1-d/mouseDist)*.022;
+     const pull=(1-d/mouseDist)*.004;
      n.x+=dx*pull*dt;n.y+=dy*pull*dt;
     }
    }
@@ -201,8 +201,8 @@ document.querySelectorAll('.door20,.item16,.mini16 a,.study-method article,.samp
   el.style.setProperty('--x19',x+'px');
   el.style.setProperty('--y19',y+'px');
   if(tiltEls.has(el)&&rect.width&&rect.height){
-   const rx=((y/rect.height)-.5)*-5.2;
-   const ry=((x/rect.width)-.5)*5.2;
+   const rx=((y/rect.height)-.5)*-1.9;
+   const ry=((x/rect.width)-.5)*1.9;
    el.style.setProperty('--rx20',rx.toFixed(2)+'deg');
    el.style.setProperty('--ry20',ry.toFixed(2)+'deg');
   }
