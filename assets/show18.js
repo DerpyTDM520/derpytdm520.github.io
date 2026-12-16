@@ -1,5 +1,7 @@
 (()=>{
-const box=document.querySelector('#show18'),scenes=[...box.querySelectorAll('.scene18')],tabs=[...box.querySelectorAll('.picks18 button')],videos=scenes.map(s=>s.querySelector('video')),toggle=box.querySelector('#toggle18'),track=box.querySelector('i'),zh=document.documentElement.lang.startsWith('zh'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const box=document.querySelector('#show18');
+if(!box)return;
+const scenes=[...box.querySelectorAll('.scene18')],tabs=[...box.querySelectorAll('.picks18 button')],videos=scenes.map(s=>s.querySelector('video')),toggle=box.querySelector('#toggle18'),prevBtn=box.querySelector('#prev18'),nextBtn=box.querySelector('#next18'),track=box.querySelector('.track18 i'),zh=document.documentElement.lang.startsWith('zh'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,want=false,visible=true;
 function render(){
  const v=videos[current];
@@ -10,37 +12,43 @@ function render(){
 function sync(){
  const v=videos[current];
  if(want&&visible&&!document.hidden){v.muted=true;v.play().catch(render)}else v.pause();
- render()
+ render();
 }
 function select(i,manual=true){
- videos[current].pause();current=i;
- scenes.forEach((s,k)=>{s.hidden=i!==k;tabs[k].setAttribute('aria-pressed',String(k===i))});
- want=i!==0&&(manual||(!motion.matches&&!navigator.connection?.saveData));
+ const next=((i%scenes.length)+scenes.length)%scenes.length;
+ videos[current].pause();current=next;
+ scenes.forEach((s,k)=>{s.hidden=next!==k;tabs[k].setAttribute('aria-pressed',String(k===next))});
+ want=manual||(!motion.matches&&!navigator.connection?.saveData&&next!==0);
  const lang=document.querySelector('.nav16 .language');
- lang.href=(zh?'index.html':'zh.html')+(i?'?show='+(i-1):'');
- sync()
+ if(lang)lang.href=(zh?'index.html':'zh.html')+(next?'?show='+next:'');
+ sync();
 }
 tabs.forEach((t,i)=>{
  const v=videos[i];
- t.onclick=()=>select(i);
- t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select((i+(e.key==='ArrowLeft'?tabs.length-1:1))%tabs.length);tabs[current].focus()}};
+ t.onclick=()=>select(i,true);
+ t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(i+(e.key==='ArrowLeft'?-1:1),true);tabs[current].focus()}};
  for(const event of ['play','pause','timeupdate'])v.addEventListener(event,render);
- scenes[i].querySelector('button').onclick=async()=>{
- want=true;sync();v.controls=true;
- try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else location.assign(v.src)}catch{location.assign(v.src)}
- }
- v.addEventListener('webkitendfullscreen',()=>v.controls=false)
+ const fullBtn=scenes[i].querySelector('.full18');
+ if(fullBtn)fullBtn.onclick=async()=>{
+  want=true;sync();v.controls=true;
+  try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else location.assign(v.src)}catch{location.assign(v.src)}
+ };
+ v.addEventListener('webkitendfullscreen',()=>v.controls=false);
 });
+if(prevBtn)prevBtn.onclick=()=>select(current-1,true);
+if(nextBtn)nextBtn.onclick=()=>select(current+1,true);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){videos[current].controls=false;want=!videos[current].paused}});
 toggle.onclick=()=>{want=videos[current].paused;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(box);
 box.onpointermove=e=>{if(!motion.matches&&e.pointerType==='mouse')box.style.setProperty('--spot',60+18*e.clientX/innerWidth+'%')};
 const key=new URLSearchParams(location.search).get('show');
-if(key!==null && /^[0-3]$/.test(key))select(Number(key)+1,false);else render()
+if(key!==null && /^[0-4]$/.test(key))select(Number(key),false);else render();
 })();
 (()=>{
-const root=document.querySelector('#show18'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+const root=document.querySelector('#show18');
+if(!root)return;
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
 if(!ctx)return;
 canvas.setAttribute('aria-hidden','true');canvas.className='terrain19';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,25 +81,26 @@ function paint(now){
  for(let i=0;i<cols;i+=2){
  if((i*7+j*11)%13>2)continue;
  ctx.beginPath();ctx.arc(...row[i],1.25,0,Math.PI*2);
- ctx.fillStyle='rgba(246,212,152,'+(.53+.38*Math.sin(time*2+i+j))+')';ctx.fill()
+ ctx.fillStyle='rgba(246,212,152,'+(.53+.38*Math.sin(time*2+i+j))+')';ctx.fill();
  }
- prev=row
+ prev=row;
  }
 }
 function reset(){
  cancelAnimationFrame(id);
  const host=root.querySelector('.scene18:not([hidden]) .screen18');
+ if(!host)return;
  host.prepend(canvas);w=host.clientWidth;h=host.clientHeight;
  const d=Math.min(devicePixelRatio,2);
  canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
- last=0;paint(0)
+ last=0;paint(0);
 }
 root.addEventListener('pointermove',e=>{
- const b=canvas.getBoundingClientRect();tx=(e.clientX-b.left)/w;ty=(e.clientY-b.top)/h
+ const b=canvas.getBoundingClientRect();tx=(e.clientX-b.left)/w;ty=(e.clientY-b.top)/h;
 });
 new ResizeObserver(reset).observe(root);
 new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['hidden'],subtree:true});
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reset()}).observe(root);
 document.addEventListener('visibilitychange',reset);reduced.addEventListener('change',reset);
-reset()
+reset();
 })();
