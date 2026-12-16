@@ -54,3 +54,17 @@ body.page-home.edition16{background:#070b10;color:#eff4f6}
 #show18 #toggle18:hover{border-color:#9ee3d5;background:#0a2629}
 @media(min-width:701px) and (max-width:900px){#show18 h2{font-size:37px}.caption18{right:54%}}
 @media(max-width:380px){#show18 .actions18{gap:14px}#show18 .actions18 a{padding:10px}.caption18{padding-top:11px}}
+
+#show18 .globe19 h2{font-size:clamp(32px,4vw,66px)}
+#show18 .picks18 button:first-child img{object-position:50% 54%}
+#show18 .picks18 button:nth-child(2) img{object-position:center}
+#show18 .picks18 button:nth-child(3) img{object-position:center 40%}
+@media(min-width:901px) and (max-width:1190px){#show18 .picks18 button{flex-direction:column;font-size:14px}}
+@media(max-width:700px){#show18 .globe19 h2{font-size:28px}.picks18{align-items:flex-start}}
+
+#show18 .screen18{background:radial-gradient(ellipse at var(--spot,70%) 40%,#163c43,transparent 57%),#050b11}
+#show18 .terrain19{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.96;mask-image:linear-gradient(transparent 22%,black 46%,black 75%,transparent 92%)}
+#show18 :is(.s0,.s2) .terrain19{z-index:1;opacity:.38;mask-image:linear-gradient(90deg,black,transparent 55%)}
+#show18 .caption18,#show18 .rail18{z-index:2}
+#show18 .screen18 video{background:#06090e}
+@media(max-width:700px){#show18 .terrain19{mask-image:none}}
