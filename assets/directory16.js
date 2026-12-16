@@ -36,6 +36,10 @@ if(isDemos){
   filterBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.galleryFilter===mode)));
   swBlocks.forEach(el=>{el.hidden=(mode==='games')});
   gameBlocks.forEach(el=>{el.hidden=(mode==='software')});
+  document.querySelectorAll('.reveal20:not(.is-in20)').forEach(el=>{
+   const r=el.getBoundingClientRect();
+   if(r.height>0 && r.top<innerHeight*1.05)el.classList.add('is-in20');
+  });
   if(mode==='games')setActive(2);
   else if(mode==='software')setActive(1);
  }
