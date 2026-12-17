@@ -1,5 +1,24 @@
 (()=>{
 const zh=document.documentElement.lang.startsWith('zh');
+const pref=matchMedia('(prefers-reduced-motion: reduce)');
+let mode=new URLSearchParams(location.search).get('motion');
+if(!['on','off','soft'].includes(mode)){try{mode=localStorage.getItem('portfolioMotion21')}catch{mode=null}}
+else{try{localStorage.setItem('portfolioMotion21',mode)}catch{}}
+const buttons=[];
+function setMode(){
+ const actual=mode||(pref.matches?'soft':'on');
+ document.body.classList.toggle('fx-on21',actual==='on');
+ document.body.classList.toggle('fx-paused20',actual==='off');
+ document.body.classList.toggle('fx-soft21',actual==='soft');
+ for(const b of buttons){
+ b.textContent=(zh?{on:'✦ 动效开',soft:'✦ 轻动效',off:'✧ 动效关'}:{on:'✦ Motion on',soft:'✦ Subtle',off:'✧ Motion off'})[actual];
+ b.title=actual==='on'?(zh?'关闭动效':'Disable motion'):(zh?'开启动效与自动播放':'Enable motion and autoplay');
+ b.setAttribute('aria-label',b.textContent+' · '+b.title);
+ }
+ window.dispatchEvent(new Event('fx-toggle20'));
+}
+setMode();
+pref.addEventListener('change',()=>{if(!mode)setMode()});
 const head=document.querySelector('.directory-head');
 
 /* 1. Top holographic reading progress bar */
@@ -21,13 +40,14 @@ const ctx=bg.getContext('2d');
 let pointer={x:-999,y:-999,active:false};
 
 window.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse')return;
+ if(document.body.classList.contains('fx-paused20'))return;
  pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;
  document.body.classList.add('has-pointer20');
  document.documentElement.style.setProperty('--mx20',e.clientX+'px');
  document.documentElement.style.setProperty('--my20',e.clientY+'px');
 },{passive:true});
 
+window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){pointer.active=false;document.body.classList.remove('has-pointer20')}});
 window.addEventListener('pointerleave',()=>{
  pointer.active=false;
  document.body.classList.remove('has-pointer20');
@@ -40,12 +60,12 @@ if(ctx){
   const dpr=Math.min(devicePixelRatio||1,1.6);
   bg.width=Math.round(bw*dpr);bg.height=Math.round(bh*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=bw<700?30:60;
+  const count=bw<700?38:88;
   nodes=Array.from({length:count},(_,i)=>({
    x:((i*137.508)%100)/100*bw,
    y:((i*73.137+17)%100)/100*bh,
-   vx:((i%7)-3)*.031,
-   vy:(((i*3)%7)-3)*.031-.012,
+   vx:((i%7)-3)*.043,
+   vy:(((i*3)%7)-3)*.043-.012,
    r:.9+(i%4)*.48,
    a:.23+(i%5)*.08,
    hue:i%3===0?'gold':i%3===1?'cyan':'jade',
@@ -57,21 +77,22 @@ if(ctx){
   if(document.hidden||document.body.classList.contains('fx-paused20'))return;
   raf=requestAnimationFrame(drawConstellation);
   if(last && now-last<22)return;
+  const soft=document.body.classList.contains('fx-soft21');
   const dt=last?Math.min(40,now-last)/16:1;last=now;
   ctx.clearRect(0,0,bw,bh);
   const t=now*.00032;
   const linkDist=bw<700?92:138;
-  const mouseDist=185;
+  const mouseDist=bw<700?135:235;
 
   for(let i=0;i<nodes.length;i++){
    const n=nodes[i];
-   n.x+=n.vx*dt;n.y+=n.vy*dt;
+   n.x+=n.vx*dt*(soft?.4:1);n.y+=n.vy*dt*(soft?.4:1);
    if(pointer.active){
     const dx=pointer.x-n.x,dy=pointer.y-n.y;
     const d2=dx*dx+dy*dy;
     if(d2<mouseDist*mouseDist&&d2>9){
      const d=Math.sqrt(d2);
-     const pull=(1-d/mouseDist)*.004;
+     const pull=(1-d/mouseDist)*.008;
      n.x+=dx*pull*dt;n.y+=dy*pull*dt;
     }
    }
@@ -87,7 +108,7 @@ if(ctx){
     const dx=a.x-b.x,dy=a.y-b.y;
     const d2=dx*dx+dy*dy;
     if(d2<linkDist*linkDist){
-     const alpha=(1-Math.sqrt(d2)/linkDist)*.22;
+     const alpha=(1-Math.sqrt(d2)/linkDist)*.32;
      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
      ctx.strokeStyle=`rgba(94,242,214,${alpha.toFixed(3)})`;
      ctx.lineWidth=.8;ctx.stroke();
@@ -97,7 +118,7 @@ if(ctx){
     const dx=a.x-pointer.x,dy=a.y-pointer.y;
     const d2=dx*dx+dy*dy;
     if(d2<mouseDist*mouseDist){
-     const alpha=(1-Math.sqrt(d2)/mouseDist)*.48;
+     const alpha=(1-Math.sqrt(d2)/mouseDist)*.78;
      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);
      ctx.strokeStyle=a.hue==='gold'?`rgba(240,210,156,${alpha.toFixed(3)})`:`rgba(56,189,248,${alpha.toFixed(3)})`;
      ctx.lineWidth=1.05;ctx.stroke();
@@ -105,9 +126,16 @@ if(ctx){
    }
   }
 
+  if(pointer.active){
+   const {x,y}=pointer;
+   const glow=ctx.createRadialGradient(x,y,0,x,y,mouseDist*.65);
+   glow.addColorStop(0,'rgba(79,219,202,.15)');glow.addColorStop(1,'rgba(79,219,202,0)');
+   ctx.fillStyle=glow;ctx.fillRect(x-mouseDist,y-mouseDist,2*mouseDist,2*mouseDist);
+   ctx.fillStyle='#c4f6eb';ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();
+  }
   /* Glowing star nodes */
   for(const n of nodes){
-   const tw=.55+.45*Math.sin(t*2.1+n.phase);
+   const tw=.73+.27*Math.sin(t*2.1+n.phase);
    const alpha=(n.a*tw).toFixed(3);
    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
    ctx.fillStyle=n.hue==='gold'?`rgba(240,210,156,${alpha})`:n.hue==='cyan'?`rgba(56,189,248,${alpha})`:`rgba(94,242,214,${alpha})`;
@@ -126,22 +154,17 @@ if(ctx){
 
 /* 3. Subtle FX On/Off toggle in footer */
 const footerInner=document.querySelector('.site-footer .footer-inner');
-if(footerInner){
- const fxBtn=document.createElement('button');
- fxBtn.type='button';fxBtn.className='fx-toggle20';
- function syncFxLabel(){
-  const paused=document.body.classList.contains('fx-paused20');
-  fxBtn.setAttribute('aria-pressed',String(!paused));
-  fxBtn.textContent=zh?(paused?'✦ 开启动效':'✦ 流光动效：开'):(paused?'✦ Enable FX':'✦ Motion FX: On');
- }
- fxBtn.onclick=()=>{
-  document.body.classList.toggle('fx-paused20');
-  syncFxLabel();
-  window.dispatchEvent(new Event('fx-toggle20'));
+for(const host of [footerInner,document.querySelector('#show18')]){
+ if(!host)continue;
+ const b=document.createElement('button');b.type='button';b.className='fx-toggle20';
+ b.onclick=()=>{
+ mode=document.body.classList.contains('fx-on21')?'off':'on';
+ try{localStorage.setItem('portfolioMotion21',mode)}catch{}
+ setMode()
  };
- syncFxLabel();
- footerInner.insertBefore(fxBtn,footerInner.lastElementChild);
+ buttons.push(b);host.append(b)
 }
+setMode();
 
 /* 4. Choreographed Staggered Scroll Reveals */
 const revealSelector='.intro20-head,.door20,.row16,.item16,.mini16 a,.field16 article,.media-figure,.study-method article,.sample-stats>div,.pub-card20,.award-layout20,.capability,.validation-row,.about20';

@@ -2,7 +2,7 @@
 const box=document.querySelector('#show18');
 if(!box)return;
 const scenes=[...box.querySelectorAll('.scene18')],tabs=[...box.querySelectorAll('.picks18 button')],videos=scenes.map(s=>s.querySelector('video')),toggle=box.querySelector('#toggle18'),prevBtn=box.querySelector('#prev18'),nextBtn=box.querySelector('#next18'),track=box.querySelector('.track18 i'),zh=document.documentElement.lang.startsWith('zh');
-const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const reduced={get matches(){return !document.body.classList.contains('fx-on21')}};
 let automatic=true,current=0,want=!reduced.matches&&!navigator.connection?.saveData,visible=true,cycleTimer=0;
 function clearCycle(){if(cycleTimer){clearTimeout(cycleTimer);cycleTimer=0;}}
 function scheduleCycle(){
@@ -62,7 +62,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 toggle.onclick=()=>{automatic=false;want=videos[current].paused;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(box);
-window.addEventListener('fx-toggle20',scheduleCycle);
+window.addEventListener('fx-toggle20',()=>{want=!reduced.matches;sync()});
 box.onpointermove=e=>{if(e.pointerType==='mouse')box.style.setProperty('--spot',63+7*e.clientX/innerWidth+'%')};
 const key=new URLSearchParams(location.search).get('show');
 if(key!==null && /^[0-4]$/.test(key))select(Number(key),false);
@@ -79,12 +79,12 @@ let w=0,h=0,tx=.58,ty=.55,mx=tx,my=ty,visible=true,id=0,last=0,time=0;
 function paint(now){
  id=0;
  if(!visible||document.hidden||!w)return;
- const paused=document.body.classList.contains('fx-paused20')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const paused=document.body.classList.contains('fx-paused20');
  if(!paused)id=requestAnimationFrame(paint);
  const ts=now||performance.now();
  if(last && ts-last<18)return;
  const dt=last?Math.min(50,ts-last):16;
- if(!paused)time+=dt*.00029;
+ if(!paused)time+=dt*.00036;
  last=ts;
  mx+=(tx-mx)*.043;my+=(ty-my)*.043;
  ctx.clearRect(0,0,w,h);
