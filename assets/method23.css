@@ -10,3 +10,9 @@ body.edition16 .m23side{padding:15px 18px;margin-bottom:6px}
 @media(max-width:760px){.method23 .m23cols{grid-template-columns:1fr;gap:14px}body.edition16 .method23{padding:14px 16px;margin:15px 0}body.edition16 .method23 h4{font-size:16px}}
 
 .field16 .m23side+.f16shots{margin-top:18px}body.edition16 .field16 article.reveal20:target,body.edition16 .field16:target article.reveal20,body.edition16.fx-soft21 .field16 article.reveal20{opacity:1;transform:none;transition:none}
+
+.method23 .m23title{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 18px}
+.method23 .stack24{font:500 14px/1.55 system-ui;letter-spacing:0;color:#c4d9e9;overflow-wrap:anywhere}
+.method23 .m23cols.trio24{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.method23.m23side .m23cols.trio24{grid-template-columns:1fr;gap:12px}
+@media(max-width:970px){.method23 .m23cols.trio24{grid-template-columns:1fr;gap:15px}}

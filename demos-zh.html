@@ -38,7 +38,7 @@
 </style>
 <link href="assets/glass19.css" rel="stylesheet"/>
 <link href="assets/portfolio-v20.css?v=20261217c" rel="stylesheet"/>
-<link href="assets/method23.css" rel="stylesheet"/></head>
+<link href="assets/method23.css?v=24" rel="stylesheet"/></head>
 <body class="page-demos v10 v11 cinema polish-13 edition16" data-cinema="12">
 <a class="skip-link" href="#main">跳至正文</a>
 <header class="directory-head">
@@ -98,7 +98,7 @@
 <p>在移动端三维夜景地球上自由旋转与缩放，点选城市灯光即可展开当地文化故事与景点卡片，并串联进入下一级校园实景漫游。</p>
 <a href="assets/media/world-exploration-original-mobile-20261115.mp4" rel="noopener" target="_blank">打开原视频 ↗</a>
 <small>录屏环境：英文界面 · Chrome 移动端模拟视口<br/>规格：390 × 844 · 25 fps · 31 秒</small>
-<aside class="method23 m23side" id="method-mobile-world-exploration"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>地球选点</h4><p>把经纬度换算成球面上的位置，城市标记就能跟着地球旋转。点选时还要判断标记是否朝向镜头，避免误选球体背面的城市。</p></div><div><h4>从城市到专题</h4><p>地球负责定位，城市卡片负责阅读。用同一个地点标识关联城市、文章和校园入口，地图上的一个点就能对应多篇内容。</p></div></div></aside></div>
+<aside class="method23 m23side" id="method-mobile-world-exploration"><div class="m23title">工程实现<span class="stack24">TypeScript · React · WebGL · Canvas 2D</span></div><div class="m23cols trio24"><div><h4>球面渲染</h4><p>React 管理专题页面和地点选择，TypeScript 渲染模块单独维护相机方向与缩放。WebGL 片元着色器沿正交视线求球面交点，把交点换算成纹理坐标，再采样夜景地图。</p></div><div><h4>城市标记与地球同步</h4><p>每次相机变化，用同一组相机基向量把城市经纬度投影到屏幕。深度控制标记是否显示，靠近球体边缘时逐渐降低不透明度，避免背面的城市标签穿到正面。</p></div><div><h4>渲染降级</h4><p>WebGL 初始化失败或上下文丢失时，视图切换到 Canvas 2D。两个渲染器共用相机状态和地点数据。页面隐藏或地球离开视口时，停止安排绘制帧。</p></div></div></aside></div>
 </article>
 <div class="wrap16 return16"><a href="#software">↑ 返回软件目录</a></div>
 </section>
@@ -111,7 +111,7 @@
 <h3>从三维街区俯瞰到 360° 街道全景</h3>
 <span class="f16k">浏览器三维地图 · 8 秒中文标注版</span>
 <p>先在三维实景网格中旋转俯瞰里昂天主教大学周边建筑群，点击底部切换至 360° 街道全景后，可自由拖动地面视角查看校园入口与沿街环境。中文展示版已为校名与地段补充中文标注。</p>
-<aside class="method23 m23side" id="method-lyon-walk"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>俯瞰与街景</h4><p>俯瞰时，相机绕三维建筑移动，近处屋顶会比远处街区移动得更快。切入全景后，视点固定在街道采集位置，拖动只改变观看方向。</p></div><div><h4>入口定位</h4><p>三维网格适合交代校园和周边街区的相对位置。全景补足门牌、路口和建筑立面，两者以同一处校园入口为参照。</p></div></div></aside><div class="f16shots">
+<aside class="method23 m23side" id="method-lyon-walk"><div class="m23title">工程实现<span class="stack24">Python · NumPy · Pillow · Three.js · GLB</span></div><div class="m23cols trio24"><div><h4>离线处理与浏览器分工</h4><p>Python 脚本读取里昂公开网格的分块索引，围绕校园选取数据。NumPy 处理顶点坐标变换，Pillow 处理配套纹理，转换结果按地块写成 GLB。浏览器只需读取清单和对应资源。</p></div><div><h4>分级加载</h4><p>Three.js 通过 GLTFLoader 读取模型，用两个场景组分别管理概览网格和细节网格。相机由 OrbitControls 控制。加载器分别记录两级资源的请求量、三角面数和驻留情况，便于区分下载慢与绘制慢。</p></div><div><h4>街景投影</h4><p>街景模式把球体的一个坐标轴反向，让贴有全景图的球面朝内。透视相机放在球心，拖动时改变朝向。三维俯瞰能产生视差，全景则保留采集点的原始视角。</p></div></div></aside><div class="f16shots">
 <button aria-label="放大：里昂天主教大学周边三维实景地图" class="zoom-trigger" data-zoom-alt="里昂天主教大学周边三维实景地图" data-zoom-image="assets/media/field-16/campus-cn.webp" type="button">
 <img alt="里昂天主教大学周边三维实景地图" loading="lazy" src="assets/media/field-16/campus-cn.webp"/>
 <span aria-hidden="true" class="zoom-label">查看大图 ↗</span>
@@ -132,7 +132,7 @@
 <div class="section-heading">
 <h2>跨平台手写笔记</h2>
 <p>面向平板书写场景的原生编辑器，支持在同一纸面内切换笔刷工具、横线/方格/点阵纸张底纹及深浅主题外观。以下为 iPadOS 模拟器实录（英文界面）。</p>
-</div><aside class="method23" id="method-apps"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>纸面与笔迹</h4><p>手写编辑器需要区分纸张坐标和屏幕坐标。缩放改变显示比例，笔迹仍相对纸面定位。横线、方格和点阵由底纹控制，换纸不需要改写笔画。</p></div><div><h4>工具与外观</h4><p>笔刷设置决定接下来怎样落笔，主题设置决定纸面与工具栏怎样显示。分开管理这两类状态，切换深浅外观时就能保留当前工具。</p></div></div></aside>
+</div><aside class="method23" id="method-apps"><div class="m23title">工程实现<span class="stack24">Swift · UIKit · PencilKit / Kotlin · AndroidX Ink</span></div><div class="m23cols trio24"><div><h4>两端各自处理落笔</h4><p>iPad 端用 Swift 和 UIKit 接入 PencilKit，画布回调返回 PKDrawing。Android 端用 Kotlin 对接 AndroidX Ink，书写过程中采集输入，已完成的笔画由 CanvasStrokeRenderer 重新绘制。</p></div><div><h4>文档怎样跨端保存</h4><p>文档层将笔画、纸张底纹和附件分开表示。Swift 端用 Codable 编解码可移植的点列与笔画，同时保留平台原生数据。更换纸张时只改背景参数，已有笔迹仍按页面坐标定位。</p></div><div><h4>撤销与重新打开</h4><p>撤销和重做交给原生画布的 UndoManager，再把结果提交到页面模型。正在落笔或处于只读模式时阻止撤销。切换页面时清理旧操作，避免上一页的历史记录影响新页面。</p></div></div></aside>
 <div class="media-grid portrait-pair">
 <figure class="media-figure video-figure portrait">
 <div class="video-shell">
@@ -160,7 +160,7 @@
 <div class="section-heading">
 <h2>本地 AI 工作台</h2>
 <p>面向个人本地工作流的控制中心：集中查看 17 个本地服务的连通与就绪状态，按任务独立分配模型接口，并支持素材导入、多平台文案起草与发布前人工复核。</p>
-</div><aside class="method23" id="method-agent"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>服务状态</h4><p>总控台列出 17 个服务入口。服务登记、接口可达和模型就绪分别回答三个问题：配置在哪里、能否连接、现在能否接任务。这样就能区分连接失败和模型仍在加载。</p></div><div><h4>模型与工作流</h4><p>任务先选择模型接口，再由适配层处理请求和返回结果。内容工作台把同一份素材分成七个平台的草稿，文案可以分别修改，发布前集中复核。</p></div></div></aside>
+</div><aside class="method23" id="method-agent"><div class="m23title">工程实现<span class="stack24">Python · JavaScript · HTTP · SQLite FTS5</span></div><div class="m23cols trio24"><div><h4>控制台与服务管理</h4><p>Python 用 ThreadingHTTPServer 处理本机请求，JavaScript 页面通过 Fetch 读取状态、提交配置。服务注册表描述 17 个入口，管理模块分别检查进程与接口状态，前端区分已登记、可连接和可接收任务。</p></div><div><h4>模型路由与工具执行</h4><p>模型配置与任务逻辑分开维护。工作台按任务选择接口，适配层转换请求和响应。模型返回结构化工具参数后，执行层处理检索或素材校验，并把结果交回调用方。</p></div><div><h4>中文全文检索</h4><p>历史资料先切成文本片段，再写入 SQLite FTS5 索引。trigram 分词器按连续三个字符建立索引，适合检索没有空格分隔的中文片段。命中结果保留来源，资料库锁定时拒绝读取。</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="agent">
 <div class="refresh-kicker">v0.4 实机界面</div>
 <h3 class="refresh-heading">总控台、模型路由与内容工作台</h3>
@@ -207,7 +207,7 @@
 <div class="section-heading">
 <h2>求职表单自动化</h2>
 <p>面向重复填表场景的浏览器辅助工具：按结构化资料自动填充姓名、联系方式与履历字段，并在点击提交前主动停下，将最终确认权留给用户。</p>
-</div><aside class="method23" id="method-automation"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>字段映射</h4><p>资料按姓名、联系方式和履历等含义组织。表单里的标签、输入类型和所属分组共同决定对应关系，例如学校和雇主都可能使用“名称”这个标签。</p></div><div><h4>提交前复核</h4><p>演示在离线表单中填入示例资料，停在提交之前。核对时重点看重复经历的顺序、日期格式，以及下拉框实际选中的值。</p></div></div></aside>
+</div><aside class="method23" id="method-automation"><div class="m23title">工程实现<span class="stack24">Node.js · JavaScript · Playwright · Python</span></div><div class="m23cols trio24"><div><h4>先生成填表计划</h4><p>JavaScript 规则同时匹配字段标签和控件类型。工作年限对应下拉选项，邮箱对应文本或邮件输入框。资料带有来源和核验状态，填表前先检查示例数据的结构和字段。</p></div><div><h4>按控件语义操作</h4><p>Playwright 用 getByLabel 定位输入框，用 getByRole 定位单选项，再分别调用 fill、selectOption 和 check。定位依赖标签和角色，页面调整排版后无需重算点击坐标。</p></div><div><h4>如何验证没有误提交</h4><p>离线演示使用合成资料。浏览器上下文拦截非本地请求，脚本结束时用断言检查提交尝试次数为零。Python 侧另有岗位匹配、申请预检与跟踪模块。</p></div></div></aside>
 <div class="media-grid feature-grid">
 <figure class="media-figure video-figure wide">
 <div class="video-shell">
@@ -228,7 +228,7 @@
 <div class="section-heading">
 <h2>网页表单与组件</h2>
 <p>前端界面与交互原型，重点打磨首屏视觉排版、结构化表单录入与实时状态反馈。</p>
-</div><aside class="method23" id="method-web"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>表单状态</h4><p>输入框里有内容，不一定代表字段已通过校验。把当前值、校验结果和用户是否编辑过分开处理，才能在合适的时机提示错误。</p></div><div><h4>布局与反馈</h4><p>将标签、输入区与提示信息放在同一个组件内。窄屏换行时，提示仍紧跟对应字段，用户能直接找到需要修改的位置。</p></div></div></aside>
+</div><aside class="method23" id="method-web"><div class="m23title">技术原理<span class="stack24">前端原理 · HTML / CSS / JavaScript</span></div><div class="m23cols trio24"><div><h4>组件边界</h4><p>这组页面包含角色状态栏、主题选项、问题输入与卡牌展示区。用 HTML 表达控件语义时，主题适合单选组，问题适合多行输入，触发动作则交给按钮。这样键盘焦点和鼠标操作可以指向同一个控件。</p></div><div><h4>交互状态</h4><p>在 JavaScript 的事件模型里，选择主题、编辑文本和确认操作是三类事件。主题只改变选中项，编辑只更新草稿，确认后再根据当前输入更新结果区，避免输入过程中反复触发操作。</p></div><div><h4>布局与视觉反馈</h4><p>桌面画面把角色数据和操作区分成两列。用 CSS Grid 描述这类布局时，侧栏按内容设宽，主栏保留可伸缩空间；长文本换行后，输入框和操作按钮仍需保持同组。</p></div></div></aside>
 <div class="media-grid" id="web-components">
 <figure class="media-figure video-figure">
 <div class="video-shell">
@@ -265,7 +265,7 @@
 <div class="section-heading">
 <h2>本地 AI 底层能力模块</h2>
 <p>支撑上述工作台的 8 个独立功能模块，涵盖本地推理、多模态媒体处理与安全边界控制。</p>
-</div><aside class="method23" id="method-agent-capabilities"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>工具调用</h4><p>模型给出结构化参数，工具在授权范围内执行，结果再回到工作台。检索命中能追溯到原文，记忆库锁定时停止读取。</p></div><div><h4>显存与并发</h4><p>启动前的显存检查只能反映当时的余量。协作锁让接入调度的重任务依次取得运行资格，减少多个任务同时通过预检后争用显存的情况。</p></div></div></aside>
+</div><aside class="method23" id="method-agent-capabilities"><div class="m23title">实现原理<span class="stack24">Python · MCP · 文件锁</span></div><div class="m23cols"><div><h4>工具调用</h4><p>模型给出结构化参数，工具在授权范围内执行，结果再回到工作台。检索命中能追溯到原文，记忆库锁定时停止读取。</p></div><div><h4>显存与并发</h4><p>启动前的显存检查只能反映当时的余量。协作锁让接入调度的重任务依次取得运行资格，减少多个任务同时通过预检后争用显存的情况。</p></div></div></aside>
 <div class="capability-grid">
 <article class="capability" data-capability="local-inference"><div class="capability-top"><span>01</span><p>模型接口</p></div><h3>本地推理与工具调用</h3><p>支持本地大模型对话与结构化工具调用，完成长上下文配置与直接输出模式测试，模型适配层与业务逻辑分离。</p></article>
 <article class="capability" data-capability="local-video"><div class="capability-top"><span>02</span><p>视频生成</p></div><h3>本地图生视频流水线</h3><p>在本地硬件上打通单图输入、模型推理到 MP4 封装导出的完整链路。</p></article>
@@ -293,7 +293,7 @@
 <article class="validation-row"><h3>当前测试边界</h3><p>填表自动化采用离线表单，平板笔记基于模拟器运行，协作 GPU 锁仅作用于接入调度器的任务。</p><span>本地环境说明</span></article>
 </div>
 </div>
-<aside class="method23" id="method-test-results"><div class="m23title">验证方法</div><div class="m23cols"><div><h4>失败定位</h4><p>预设任务逐步运行，失败时保留退出码和执行日志。文件清单和哈希值用来核对输出是否齐全、内容是否发生改变。</p></div><div><h4>测试口径</h4><p>核心回归测试按用例计数，任务流按成功步骤计数。32K 上下文和视频导出另行验证，各项结果分别列出。</p></div></div></aside></div>
+<aside class="method23" id="method-test-results"><div class="m23title">验证方法<span class="stack24">Python · 回归测试与输出校验</span></div><div class="m23cols"><div><h4>失败定位</h4><p>预设任务逐步运行，失败时保留退出码和执行日志。文件清单和哈希值用来核对输出是否齐全、内容是否发生改变。</p></div><div><h4>测试口径</h4><p>核心回归测试按用例计数，任务流按成功步骤计数。32K 上下文和视频导出另行验证，各项结果分别列出。</p></div></div></aside></div>
 <div class="wrap16 return16"><a href="#software">↑ 返回软件目录</a></div>
 </section>
 <section class="wrap16 block16" data-gallery-group="games" id="game-development">
@@ -315,7 +315,7 @@
 <a href="#models"><span>10</span>角色与道具建模</a>
 </div>
 </section><section class="content-section v10-work-section" data-gallery-group="games" data-work-group="games" id="star-garden"><div class="container">
-<p class="section-number">游戏研发 · 01 / 10　 Godot · 浮岛农场经营</p><div class="section-heading"><h2>星露屿</h2><p>从一块浮岛农田开始，种下作物、架设洒水器，照料夜间生长的发光果实。丰收之后，在极光与烟花下举办群岛庆典。</p></div><aside class="method23" id="method-star-garden"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>地块与作物</h4><p>每块田分别记录作物种类、生长进度和品质。洒水器的位置决定哪些田块受到影响，天气和成熟时机则会改变收获结果。</p></div><div><h4>庆典结算</h4><p>群芳展按展出的不同作物计数，丰收宴按累计销量解锁。开场时保存当时的展品或销量，这样玩家换展、继续经营后，纪念章仍对应首次庆典。</p></div></div></aside>
+<p class="section-number">游戏研发 · 01 / 10　 Godot · 浮岛农场经营</p><div class="section-heading"><h2>星露屿</h2><p>从一块浮岛农田开始，种下作物、架设洒水器，照料夜间生长的发光果实。丰收之后，在极光与烟花下举办群岛庆典。</p></div><aside class="method23" id="method-star-garden"><div class="m23title">工程实现<span class="stack24">Godot · GDScript</span></div><div class="m23cols"><div><h4>作物配置与地块实例</h4><p>GDScript 把生长周期、再生间隔和基础重量放在作物配置表里。田块只记录当前种类、生长进度、品质和特殊标记。两株同类作物复用规则，各自保存生长状态。</p></div><div><h4>时间推进与结算</h4><p>生长计算先结合灌溉、土壤和再生状态求出速度，再按经过的时间累积进度。收获、风车和庆典分别处理。庆典开场时保存展品或销量快照，后续经营不会改写纪念章。</p></div></div></aside>
 <video aria-label="星露屿" controls="" muted="" playsinline="" poster="assets/media/star-garden21.webp" preload="none" src="assets/media/star-garden21.mp4"></video>
 <p>32 秒 · 多版本实机剪辑 · 点击音量图标开启配乐　<a href="assets/media/star-garden21.mp4" rel="noopener" target="_blank">打开原视频 ↗</a></p>
 <p class="credit21">配乐　<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a> · Kevin MacLeod (incompetech.com) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 节选、调整音量并淡入淡出</p></div>
@@ -330,7 +330,7 @@
 <h3>画廊与《星月夜》</h3>
 <span class="f16k">Godot 4.7 · 14 秒</span>
 <p>用自定义天空着色器表现旋涡笔触，结合三维建筑群还原村庄纵深。镜头从室内展厅出发，依次经过山坡画架与教堂广场。</p>
-<aside class="method23 m23side" id="method-starry"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>天空笔触</h4><p>旋涡的关键是笔触方向。用围绕旋涡中心的切线方向引导纹理采样，再随距离调整弯曲程度，就能让星光周围的短笔触形成连续弧线。</p></div><div><h4>村庄纵深</h4><p>天空交给着色器，画架、屋顶和教堂保留三维位置。沿山坡前进时，近处画架先移出视野，远处教堂缓慢靠近，建立从画框到村庄的空间感。</p></div></div></aside><div class="f16shots">
+<aside class="method23 m23side" id="method-starry"><div class="m23title">工程实现<span class="stack24">Godot 4 · GDScript · Sky Shader</span></div><div class="m23cols"><div><h4>旋涡怎样生成</h4><p>在早期原型的天空着色器中，先把观察方向 EYEDIR 投影到二维平面，再用 atan 和 length 求角度与半径。将角度扰动叠到径向正弦波上，利用 TIME 缓慢移动色带，得到连续弯曲的夜空纹理。</p></div><div><h4>游戏进度怎样影响画面</h4><p>GDScript 把已点亮的目标数换算成完成比例，写入天空材质的 uniform。着色器用这个值调节亮度。角色移动和碰撞在物理帧里更新，天空变化不参与碰撞求解。</p></div></div></aside><div class="f16shots">
 <button aria-label="放大：星月夜美术画廊展厅" class="zoom-trigger" data-zoom-alt="星月夜美术画廊展厅" data-zoom-image="assets/media/field-16/hall.webp" type="button">
 <img alt="星月夜美术画廊展厅" loading="lazy" src="assets/media/field-16/hall.webp"/>
 <span aria-hidden="true" class="zoom-label">查看大图 ↗</span>
@@ -352,7 +352,7 @@
 <h3>吉维尼紫藤水园</h3>
 <span class="f16k">Unreal Engine 5.8 · 9.5 秒</span>
 <p>沿睡莲池岸走向日本桥，在同一视角下实时切换自然光照与油画笔触后处理，直观对比水面反射与紫藤轮廓的风格化变化。</p>
-<aside class="method23 m23side" id="method-garden"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>沿轮廓组织笔触</h4><p>从画面明暗变化估计边缘方向，沿轮廓聚合相近颜色，减少跨边缘混色。这样水面可以保留成片色块，桥栏和紫藤细枝仍然分明。</p></div><div><h4>同机位比较</h4><p>在同一座桥前切换自然光照与油画后处理。观察桥拱的边缘、倒影的连续性和花串之间的空隙，可以判断笔触是否掩盖了几何细节。</p></div></div></aside><div class="f16shots">
+<aside class="method23 m23side" id="method-garden"><div class="m23title">实现原理<span class="stack24">Unreal Engine 5 · Post-processing</span></div><div class="m23cols"><div><h4>沿轮廓组织笔触</h4><p>从画面明暗变化估计边缘方向，沿轮廓聚合相近颜色，减少跨边缘混色。这样水面可以保留成片色块，桥栏和紫藤细枝仍然分明。</p></div><div><h4>同机位比较</h4><p>在同一座桥前切换自然光照与油画后处理。观察桥拱的边缘、倒影的连续性和花串之间的空隙，可以判断笔触是否掩盖了几何细节。</p></div></div></aside><div class="f16shots">
 <button aria-label="放大：吉维尼日本桥自然光照画面" class="zoom-trigger" data-zoom-alt="吉维尼日本桥自然光照画面" data-zoom-image="assets/media/field-16/bridge.webp" type="button">
 <img alt="吉维尼日本桥自然光照画面" loading="lazy" src="assets/media/field-16/bridge.webp"/>
 <span aria-hidden="true" class="zoom-label">查看大图 ↗</span>
@@ -373,7 +373,7 @@
 <div class="section-heading">
 <h2>第一人称生存游戏</h2>
 <p>基于 Unreal Engine 开发的关卡推进原型，整合设施阀门交互、波次防守与枪械换弹反馈。上方为 V32 Windows 打包版 2K 实机截图，下方保留早期战斗与交互实录。</p>
-</div><aside class="method23" id="method-zombie"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>关卡推进</h4><p>入口防守、操作阀门和下一阶段目标构成连续的任务状态。交互成功后，场景提示和任务面板需要一起更新，避免阀门已经开启却仍提示操作。</p></div><div><h4>战斗反馈</h4><p>沿着一次射击看弹量、命中反馈和敌人反应，再看换弹结束后何时恢复开火。实录展示动作衔接，打包版截图补充关卡各阶段的目标状态。</p></div></div></aside>
+</div><aside class="method23" id="method-zombie"><div class="m23title">工程实现<span class="stack24">Unreal Engine · C++ · JSON</span></div><div class="m23cols"><div><h4>设施从配置到场景</h4><p>C++ 的 GameMode 读取关卡 JSON，将控制台标识与场景 Actor 对应。初始化时检查重复标识、静态网格组件及碰撞设置，避免模型已经摆好却找不到有效交互目标。</p></div><div><h4>阀门交互的定位</h4><p>模型原点不一定落在玩家能接触的位置。设施代码单独计算操作点，再判断当前控制台与关卡目标是否匹配。录像展示操作后的目标切换，打包版截图补充任务面板。</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="shooter">
 <div class="refresh-kicker">V32 Windows 打包版</div>
 <h3 class="refresh-heading">四个关卡阶段实机画面</h3>
@@ -488,7 +488,7 @@
 <div class="section-heading">
 <h2>HD-2D 城镇与自然地形</h2>
 <p>城镇场景重点打磨建筑前景遮挡、街道铺装与滨水动线；森林、雪崖与草原场景用于独立测试地貌过渡、植被层次与晨昏光照方案。</p>
-</div><aside class="method23" id="method-scenic"><div class="m23title">设计与取舍</div><div class="m23cols"><div><h4>前景遮挡</h4><p>屋檐、树冠和墙面会遮住角色的不同部位。判断前后关系时，角色脚底与建筑落地点比整张立绘的中心更可靠，尤其是在高屋檐和窄巷之间。</p></div><div><h4>地形层次</h4><p>城镇用街道边线和滨水转角引导视线。森林、草地和雪崖分别考察植被疏密、阴影衔接和岩面轮廓，检查远景层次是否压过可走区域。</p></div></div></aside>
+</div><aside class="method23" id="method-scenic"><div class="m23title">工程实现<span class="stack24">Godot · Web 技术验证 / TypeScript · Three.js</span></div><div class="m23cols"><div><h4>角色与建筑的遮挡</h4><p>城镇画面把人物脚底当作落点参照。处理高建筑时，要区分墙脚与屋檐的遮挡范围，避免用整张建筑图的中心判断前后关系。街道转角和窄巷最容易暴露排序错误。</p></div><div><h4>独立网页原型的批量绘制</h4><p>同项目的 Web 原型用 TypeScript 和 Three.js 组织地形。共享几何体和材质的重复物件按批次交给 InstancedMesh，各实例单独记录位置和缩放，减少重复提交绘制命令。</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="map">
 <div class="refresh-kicker">实机场景与地貌</div>
 <h3 class="refresh-heading">城镇探索与地形建模</h3>
@@ -590,7 +590,7 @@
 <div class="section-heading">
 <h2>合成守城</h2>
 <p>纯前端 Canvas 2D 策略防守原型：组建五人阵容，消耗局内金币随机招募角色、合成升星，随后进入实时守城波次战斗。</p>
-</div><aside class="method23" id="method-webgame"><div class="m23title">实现原理</div><div class="m23cols"><div><h4>招募与合成</h4><p>招募改变金币和角色数量，合成消耗同类角色并产生更高星级的单位。每次操作后，阵容、剩余金币和可合成提示都要反映同一次结算。</p></div><div><h4>战场与视野</h4><p>Canvas 将战场坐标映射到手机画布。切换全景时改变显示比例和可见范围，同一批单位继续战斗，技能落点也要按当前视野换算。</p></div></div></aside>
+</div><aside class="method23" id="method-webgame"><div class="m23title">工程实现<span class="stack24">JavaScript · Canvas 2D · localStorage</span></div><div class="m23cols"><div><h4>战斗循环与绘制</h4><p>requestAnimationFrame 提供帧时间，JavaScript 将相邻帧的时间差换算为秒，并限制单次推进量，避免切回标签页后战斗突然跳过一大段。加速模式在一次绘制前执行多次战斗更新。</p></div><div><h4>存档与恢复</h4><p>战斗中定期生成快照，连同队伍和资源状态一起序列化到 localStorage。读取旧存档时先做版本转换。战斗结束时区分待结算和可恢复的失败状态，决定重新打开后显示哪个界面。</p></div></div></aside>
 <div class="webgame-feature">
 <figure class="webgame-recording">
 <a aria-label="播放完整 30 秒合成守城录屏" class="webgame-video-cover" data-video="assets/media/web-minigame/starbud-recruit-and-defense.mp4" data-video-title="合成守城 · 30 秒实机录屏" href="assets/media/web-minigame/starbud-recruit-and-defense.mp4">
@@ -646,7 +646,7 @@
 <div class="section-heading">
 <h2>三维牌桌场景</h2>
 <p>在 Godot 中搭建室内牌桌空间，测试荷官站位、实体纸牌与筹码摆位以及多机位镜头构图。</p>
-</div><aside class="method23" id="method-casino"><div class="m23title">设计与取舍</div><div class="m23cols"><div><h4>桌面空间</h4><p>以桌面为参照安排牌区、筹码和荷官位置。桌面上的距离决定物件是否相碰，镜头中的投影则决定玩家能否看清牌角与点数。</p></div><div><h4>双机位构图</h4><p>宽景交代室内灯光和座位关系，玩家机位检查手牌、筹码与荷官之间的遮挡。两张图可以对照同一张桌子在不同视角下的可读性。</p></div></div></aside>
+</div><aside class="method23" id="method-casino"><div class="m23title">渲染与交互原理<span class="stack24">Godot · 三维坐标与相机投影</span></div><div class="m23cols"><div><h4>桌面局部坐标</h4><p>用桌面局部坐标描述牌区，横向偏移决定牌距，纵向偏移区分玩家与荷官。通过父节点的空间变换，整桌旋转时可以保留各张牌之间的相对位置。</p></div><div><h4>机位与深度精度</h4><p>从宽景切到玩家机位，透视缩短会改变画面上的牌距。除了检查筹码是否挡住牌角，还要检查纸牌与桌布过于接近时，深度缓冲能否稳定区分两个表面。</p></div></div></aside>
 <div class="media-grid">
 <figure class="media-figure">
 <button aria-label="放大：三维牌桌空间宽景" class="zoom-trigger" data-zoom-alt="三维牌桌空间宽景" data-zoom-image="assets/media/recent-game-renders/casino-venue.webp?v=20261115-10" type="button">
@@ -672,7 +672,7 @@
 <div class="section-heading">
 <h2>角色移动与环境交互</h2>
 <p>本地运行实录与截图，重点验证角色在多层前景之间的移动节奏与环境交互反馈。</p>
-</div><aside class="method23" id="method-games"><div class="m23title">设计与取舍</div><div class="m23cols"><div><h4>移动与动画</h4><p>角色转向、起步和停步时，画面中的步幅要与地面位移相符。对照脚底和路面纹理，就能辨别脚步落地后有没有继续滑动。</p></div><div><h4>交互范围</h4><p>角色进入可操作区域时出现反馈，离开后应及时撤掉。连续穿过前景时，还要分别判断角色是否被遮住、是否仍可与目标互动。</p></div></div></aside>
+</div><aside class="method23" id="method-games"><div class="m23title">渲染与交互原理<span class="stack24">实时渲染 · 坐标变换与交互判定</span></div><div class="m23cols"><div><h4>位移与步幅</h4><p>对角输入向量比单轴输入长。将方向归一化后乘移动速度和帧间隔，可以保持各方向速度一致。动画步频与实际位移对应，碰到障碍物时才不会在原地持续迈步。</p></div><div><h4>遮挡与触发</h4><p>树冠可以挡住角色，却不一定阻挡脚下的道路。渲染排序、行走碰撞和交互区域各自回答一个问题：谁画在前面、哪里能走、什么位置能触发操作。</p></div></div></aside>
 <div class="media-grid feature-grid">
 <figure class="media-figure video-figure wide">
 <div class="video-shell">
@@ -700,7 +700,7 @@
 <div class="section-heading">
 <h2>游戏界面与数据可视化</h2>
 <p>展示实时场景 HUD 运行画面、示例数据指标面板以及高保真交互界面设计稿。</p>
-</div><aside class="method23" id="method-game-systems"><div class="m23title">设计与取舍</div><div class="m23cols"><div><h4>即时信息</h4><p>战斗中需要立刻读取的状态适合放在稳定位置。数字传达精确余量，条形长度表现变化趋势，短时提示用于指出刚发生的事件。</p></div><div><h4>图表阅读</h4><p>指标面板把当前值和一段时间内的变化放在一起。对比曲线时先核对单位和时间区间，再判断走势。下方分别标明运行截图、示例数据和视觉方案。</p></div></div></aside>
+</div><aside class="method23" id="method-game-systems"><div class="m23title">技术原理<span class="stack24">HUD · 事件更新与数值映射</span></div><div class="m23cols"><div><h4>状态到界面的映射</h4><p>资源条把当前值除以上限，将比例限制在零到一，再映射到可绘制宽度。数值文本可以立即更新，条形动画则从上一次显示位置过渡到新值，避免连续变化时从头播放。</p></div><div><h4>图表与异常数据</h4><p>折线图将时间映射到横轴，把指标值按可见范围映射到纵轴。缺失记录和真实零值含义不同，缺失区间需要断开或单独标注。下方的运行画面、示例数据和设计稿分别列出。</p></div></div></aside>
 <div class="media-grid">
 <figure class="media-figure">
 <button aria-label="放大：实时场景运行画面" class="zoom-trigger" data-zoom-alt="实时场景运行画面" data-zoom-image="assets/media/realtime-scene.webp?v=full7" type="button">
@@ -735,7 +735,7 @@
 <div class="section-heading">
 <h2>角色与道具建模</h2>
 <p>三组三维资产预览，分别聚焦人物比例造型、室内家具陈设与服装布料材质。</p>
-</div><aside class="method23" id="method-models"><div class="m23title">设计与取舍</div><div class="m23cols"><div><h4>大形与比例</h4><p>人物先看头身比例、重心和四肢轮廓，家具先看承重结构与各部分尺度。缩小预览图后仍能辨认的轮廓，决定了模型在远景里的辨识度。</p></div><div><h4>布料与光照</h4><p>服装褶皱改变表面朝向，材质粗糙度影响高光的宽窄。对照受光面和背光面，可以区分形体起伏与表面光泽各自带来的效果。</p></div></div></aside>
+</div><aside class="method23" id="method-models"><div class="m23title">技术原理<span class="stack24">三维资产 · 网格、法线与材质</span></div><div class="m23cols"><div><h4>哪些细节需要几何体</h4><p>人物肩线、裙摆边缘和家具支撑结构会改变外轮廓，需要由几何体表现。细密织纹主要影响表面受光，可以借助法线信息表现。区别在于转动视角后，细节是否应当改变剪影。</p></div><div><h4>怎样判断材质问题</h4><p>表面法线影响高光朝向，粗糙度影响高光分布。观察服装褶皱时，若亮斑在连续曲面上突然断开，应先排查法线连续性，再调整粗糙度和灯光。</p></div></div></aside>
 <div class="model-grid">
 <figure class="media-figure model">
 <button aria-label="放大：幻想题材角色模型预览" class="zoom-trigger" data-zoom-alt="幻想题材角色模型预览" data-zoom-image="assets/media/model-01.webp?v=full7" type="button">
