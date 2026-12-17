@@ -38,7 +38,7 @@
 </style>
 <link href="assets/glass19.css" rel="stylesheet"/>
 <link href="assets/portfolio-v20.css?v=20261217c" rel="stylesheet"/>
-</head>
+<link href="assets/method23.css" rel="stylesheet"/></head>
 <body class="page-demos v10 v11 cinema polish-13 edition16" data-cinema="12">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="directory-head">
@@ -98,7 +98,7 @@
 <p>Rotate and zoom an interactive night globe on mobile, tap lit cities to read local cultural stories, and transition directly into neighborhood and campus walks.</p>
 <a href="assets/media/world-exploration-original-mobile-20261115.mp4" rel="noopener" target="_blank">Open full video ↗</a>
 <small>Recorded in Chrome mobile emulation<br/>390 × 844 · 25 fps · 00:31</small>
-</div>
+<aside class="method23 m23side" id="method-mobile-world-exploration"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Globe picking</h4><p>Latitude and longitude place a city on the globe. A visibility check keeps markers on the far side from intercepting a tap when the globe rotates.</p></div><div><h4>From map to story</h4><p>A location identifier connects a marker to its city card, articles and campus entry. Several stories can share a location without crowding the globe.</p></div></div></aside></div>
 </article>
 <div class="wrap16 return16"><a href="#software">↑ Back to software directory</a></div>
 </section>
@@ -111,7 +111,7 @@
 <h3>From 3D City Mesh to 360° Street View</h3>
 <span class="f16k">WEB 3D · 8 s</span>
 <p>Orbit the open 3D city mesh around the Catholic University of Lyon, then drop into ground-level 360° panoramas to inspect the campus entrance and surrounding streets. Recorded in Chrome mobile emulation.</p>
-<div class="f16shots">
+<aside class="method23 m23side" id="method-lyon-walk"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Two camera models</h4><p>Orbiting a 3D mesh produces parallax between nearby roofs and distant blocks. In a street panorama the camera stays at the capture point while a drag changes its viewing direction.</p></div><div><h4>Finding the entrance</h4><p>The mesh establishes the campus footprint. Street imagery supplies the signs, intersections and facade details needed to identify the entrance at ground level.</p></div></div></aside><div class="f16shots">
 <button aria-label="Enlarge: 3D city mesh around the Catholic University of Lyon" class="zoom-trigger" data-zoom-alt="3D city mesh around the Catholic University of Lyon" data-zoom-image="assets/media/field-16/campus.webp" type="button">
 <img alt="3D city mesh around the Catholic University of Lyon" loading="lazy" src="assets/media/field-16/campus.webp"/>
 <span aria-hidden="true" class="zoom-label">Enlarge ↗</span>
@@ -132,7 +132,7 @@
 <div class="section-heading">
 <h2>Cross-Platform Notes</h2>
 <p>Tablet-focused handwriting editor featuring native drawing tools, paper templates (ruled, grid, dot), and appearance controls. Captured from the iPadOS simulator.</p>
-</div>
+</div><aside class="method23" id="method-apps"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Ink and page coordinates</h4><p>Strokes belong to the page. Zoom changes the mapping to the screen, while ruled, grid and dotted backgrounds can change independently of the ink.</p></div><div><h4>Drawing and appearance</h4><p>Brush settings govern the next stroke. Theme settings govern the page and toolbar. Separating those choices lets a writer change appearance while keeping the selected tool.</p></div></div></aside>
 <div class="media-grid portrait-pair">
 <figure class="media-figure video-figure portrait">
 <div class="video-shell">
@@ -160,7 +160,7 @@
 <div class="section-heading">
 <h2>Local AI Workbench</h2>
 <p>A desktop control hub for local AI workflows: monitor 17 registered services, route models per agent task, and prepare multi-platform drafts from local media with pre-publication review.</p>
-</div>
+</div><aside class="method23" id="method-agent"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Service readiness</h4><p>The dashboard distinguishes 17 registered endpoints from reachable services and ready models. A reachable endpoint may still be loading its model, which calls for a different response than a connection failure.</p></div><div><h4>Model routing</h4><p>Each task selects a model interface. An adapter handles requests and responses. The publishing workspace turns shared media into seven independently editable drafts for review.</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="agent">
 <div class="refresh-kicker">v0.4 RUNTIME SCREENS</div>
 <h3 class="refresh-heading">Service Hub, Model Routing &amp; Content Prep</h3>
@@ -207,7 +207,7 @@
 <div class="section-heading">
 <h2>Job Application Assistant</h2>
 <p>Browser automation utility that fills structured applicant profiles into web forms and pauses cleanly before submission so the user can review every field.</p>
-</div>
+</div><aside class="method23" id="method-automation"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Field matching</h4><p>A label alone can be ambiguous. The word “Name” can refer to a school or an employer. The enclosing section and input type help map a profile value to the correct control.</p></div><div><h4>Review before submission</h4><p>The offline demo fills sample details and stops before submission. The review focuses on repeated entries, date formats and the actual selected values of dropdowns.</p></div></div></aside>
 <div class="media-grid feature-grid">
 <figure class="media-figure video-figure wide">
 <div class="video-shell">
@@ -228,7 +228,7 @@
 <div class="section-heading">
 <h2>Web Forms &amp; Components</h2>
 <p>Frontend page layouts, structured data entry, and interactive component feedback captured directly in the browser.</p>
-</div>
+</div><aside class="method23" id="method-web"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Field state</h4><p>A populated field may still be invalid. Tracking the value, validation result and whether the user has edited it lets the interface decide when to show an error.</p></div><div><h4>Layout and feedback</h4><p>Keeping each label, control and message together preserves their relationship as a form wraps. On a narrow display the correction stays next to its field.</p></div></div></aside>
 <div class="media-grid" id="web-components">
 <figure class="media-figure video-figure">
 <div class="video-shell">
@@ -265,7 +265,7 @@
 <div class="section-heading">
 <h2>Local AI Core Modules</h2>
 <p>Eight modular components supporting the desktop workbench across inference, media processing, and resource control.</p>
-</div>
+</div><aside class="method23" id="method-agent-capabilities"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Tool execution</h4><p>A model supplies structured arguments. The tool acts within its permitted scope and returns a result. Search results lead back to the source, and locking the vault blocks access.</p></div><div><h4>GPU scheduling</h4><p>A memory check is a snapshot. A cooperative lock prevents participating jobs from both passing the check and competing for the same GPU memory.</p></div></div></aside>
 <div class="capability-grid">
 <article class="capability" data-capability="local-inference"><div class="capability-top"><span>01</span><p>Inference</p></div><h3>Local Models &amp; Tool Calling</h3><p>Supports local chat and structured tool calls with verified long-context settings and decoupled provider adapters.</p></article>
 <article class="capability" data-capability="local-video"><div class="capability-top"><span>02</span><p>Video Gen</p></div><h3>Local Image-to-Video</h3><p>Runs end-to-end local inference from a single reference image through MP4 encoding and playback verification.</p></article>
@@ -293,7 +293,7 @@
 <article class="validation-row"><h3>Environment Limits</h3><p>Form automation runs on an offline fixture, tablet captures use simulators, and cooperative GPU locks cover participating jobs only.</p><span>Local test scope</span></article>
 </div>
 </div>
-</div>
+<aside class="method23" id="method-test-results"><div class="m23title">Verification</div><div class="m23cols"><div><h4>Tracing failures</h4><p>A failed task leaves an exit code and a log. File manifests identify missing outputs, while hashes reveal changes to their contents.</p></div><div><h4>Reading the counts</h4><p>Regression results count cases. Workflow checks count steps. Context length and video export are separate checks, each with its own unit.</p></div></div></aside></div>
 <div class="wrap16 return16"><a href="#software">↑ Back to software directory</a></div>
 </section>
 <section class="wrap16 block16" data-gallery-group="games" id="game-development">
@@ -315,7 +315,7 @@
 <a href="#models"><span>10</span>Character &amp; Prop Studies</a>
 </div>
 </section><section class="content-section v10-work-section" data-gallery-group="games" data-work-group="games" id="star-garden"><div class="container">
-<p class="section-number">GAMES · 01 / 10　 Godot · Farming simulation</p><div class="section-heading"><h2>Star Garden</h2><p>Plant crops, set up sprinklers and grow berries under the stars. Celebrate the harvest with fireworks above the floating islands.</p></div>
+<p class="section-number">GAMES · 01 / 10　 Godot · Farming simulation</p><div class="section-heading"><h2>Star Garden</h2><p>Plant crops, set up sprinklers and grow berries under the stars. Celebrate the harvest with fireworks above the floating islands.</p></div><aside class="method23" id="method-star-garden"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Plots and crops</h4><p>Each plot tracks its crop, growth and quality. Sprinkler placement determines coverage, while weather and maturation affect the harvest.</p></div><div><h4>Festival records</h4><p>One route rewards distinct exhibits, the other counts sales. Recording the exhibits or sales total when the festival starts preserves the original milestone as the farm changes.</p></div></div></aside>
 <video aria-label="Star Garden" controls="" muted="" playsinline="" poster="assets/media/star-garden21.webp" preload="none" src="assets/media/star-garden21.mp4"></video>
 <p>32 s · Gameplay from several builds · Unmute for music　<a href="assets/media/star-garden21.mp4" rel="noopener" target="_blank">Open video ↗</a></p>
 <p class="credit21">Music　<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a> · Kevin MacLeod (incompetech.com) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Excerpt with volume adjustment and fades</p></div>
@@ -330,7 +330,7 @@
 <h3>Gallery &amp; The Starry Night</h3>
 <span class="f16k">GODOT 4.7 · 14 s</span>
 <p>A custom swirling sky shader paired with 3D village geometry. The camera travels from an interior gallery past a hillside easel into the church square.</p>
-<div class="f16shots">
+<aside class="method23 m23side" id="method-starry"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Swirling brushwork</h4><p>The swirl comes from stroke direction. Sampling a texture along tangents around a center and varying curvature with distance gives the short marks around a star a continuous arc.</p></div><div><h4>Village depth</h4><p>The shader supplies the sky. The easel, roofs and church occupy 3D space. As the camera advances, the nearby easel moves out of view faster than the distant church.</p></div></div></aside><div class="f16shots">
 <button aria-label="Enlarge: Art gallery interior" class="zoom-trigger" data-zoom-alt="Art gallery interior" data-zoom-image="assets/media/field-16/hall.webp" type="button">
 <img alt="Art gallery interior in Godot" loading="lazy" src="assets/media/field-16/hall.webp"/>
 <span aria-hidden="true" class="zoom-label">Enlarge ↗</span>
@@ -352,7 +352,7 @@
 <h3>Wisteria Garden in Giverny</h3>
 <span class="f16k">UNREAL ENGINE 5.8 · 9.5 s</span>
 <p>Walk along the lily pond toward the Japanese bridge and toggle between natural lighting and a real-time painterly post-process to compare reflections and foliage edges.</p>
-<div class="f16shots">
+<aside class="method23 m23side" id="method-garden"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Following contours</h4><p>Local brightness changes indicate edge direction. Combining similar colors along an edge reduces color bleeding across it, preserving thin rails and branches alongside broader patches of water.</p></div><div><h4>Matched viewpoints</h4><p>Switching the treatment at the same bridge isolates the effect of post-processing. The arch, reflections and gaps between flowers reveal whether the brushwork obscures fine geometry.</p></div></div></aside><div class="f16shots">
 <button aria-label="Enlarge: Japanese bridge in natural lighting" class="zoom-trigger" data-zoom-alt="Japanese bridge in natural lighting" data-zoom-image="assets/media/field-16/bridge.webp" type="button">
 <img alt="Giverny Japanese bridge in natural UE5 lighting" loading="lazy" src="assets/media/field-16/bridge.webp"/>
 <span aria-hidden="true" class="zoom-label">Enlarge ↗</span>
@@ -373,7 +373,7 @@
 <div class="section-heading">
 <h2>First-Person Survival</h2>
 <p>Unreal Engine packaged Windows build featuring objective defense, interactive facility valves, sustained fire, and reload animations. Top row: V32 2K captures; below: earlier gameplay clips.</p>
-</div>
+</div><aside class="method23" id="method-zombie"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Objective progression</h4><p>Defense, valve interaction and the next objective form a sequence. The world prompt and objective panel must update together so an activated valve no longer looks actionable.</p></div><div><h4>Combat feedback</h4><p>Follow the ammunition counter, hit response and enemy reaction through a shot, then watch when firing resumes after reload. The clips show timing and the packaged build shows objective states.</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="shooter">
 <div class="refresh-kicker">V32 PACKAGED BUILD</div>
 <h3 class="refresh-heading">Four Level Stages (2560 × 1440)</h3>
@@ -488,7 +488,7 @@
 <div class="section-heading">
 <h2>HD-2D Environments</h2>
 <p>Town builds explore foreground building occlusion, plaza routes, and waterfront scale; separate environment scenes test forest trails, snowy cliffs, and daylight-to-sunset lighting.</p>
-</div>
+</div><aside class="method23" id="method-scenic"><div class="m23title">Design decisions</div><div class="m23cols"><div><h4>Occlusion</h4><p>A character’s feet and the base of a building are more useful depth references than the center of a tall sprite. Roofs and tree canopies make the distinction particularly visible.</p></div><div><h4>Terrain readability</h4><p>Street edges and waterfront turns guide the eye through town. Forest, meadow and snow studies isolate vegetation density, shadow transitions and rock silhouettes.</p></div></div></aside>
 <div class="refresh-gallery" data-refresh-group="map">
 <div class="refresh-kicker">TOWN &amp; TERRAIN CAPTURES</div>
 <h3 class="refresh-heading">Town Exploration &amp; Terrain Studies</h3>
@@ -590,7 +590,7 @@
 <div class="section-heading">
 <h2>Merge &amp; Defend</h2>
 <p>A browser Canvas 2D merge-defense prototype featuring five-hero rosters, gold-based card recruitment, star upgrades, and real-time wave defense.</p>
-</div>
+</div><aside class="method23" id="method-webgame"><div class="m23title">How it works</div><div class="m23cols"><div><h4>Recruitment and merging</h4><p>Recruitment spends coins and adds units. Merging consumes matching units to create a higher rank. The roster, balance and merge prompts must reflect the same transaction.</p></div><div><h4>Battlefield coordinates</h4><p>Canvas maps world positions to a phone display. A wider view changes scale and visible bounds while combat continues. Skill targeting needs the inverse mapping for the current view.</p></div></div></aside>
 <div class="webgame-feature">
 <figure class="webgame-recording">
 <a aria-label="Play 30-second merge-defense gameplay recording" class="webgame-video-cover" data-video="assets/media/web-minigame/starbud-recruit-and-defense.mp4" data-video-title="Merge &amp; Defend · 30 s gameplay recording" href="assets/media/web-minigame/starbud-recruit-and-defense.mp4">
@@ -646,7 +646,7 @@
 <div class="section-heading">
 <h2>3D Card Table</h2>
 <p>Godot 3D interior room studying dealer positioning, physical card and chip layout, lighting, and player-facing camera angles.</p>
-</div>
+</div><aside class="method23" id="method-casino"><div class="m23title">Design decisions</div><div class="m23cols"><div><h4>Table layout</h4><p>Card areas, chips and the dealer share the table as a spatial reference. Physical spacing prevents intersections, while projection determines whether a player can read the corner of a card.</p></div><div><h4>Two viewpoints</h4><p>The wide camera establishes seating and lighting. The player view exposes overlap among cards, chips and the dealer. The two views test the same layout at different scales.</p></div></div></aside>
 <div class="media-grid">
 <figure class="media-figure">
 <button aria-label="Enlarge: 3D casino venue and table layout" class="zoom-trigger" data-zoom-alt="3D casino venue and table layout" data-zoom-image="assets/media/recent-game-renders/casino-venue.webp?v=20261115-10" type="button">
@@ -672,7 +672,7 @@
 <div class="section-heading">
 <h2>Character Movement</h2>
 <p>Local runtime captures evaluating character traversal across layered foreground props and environmental feedback.</p>
-</div>
+</div><aside class="method23" id="method-games"><div class="m23title">Design decisions</div><div class="m23cols"><div><h4>Movement timing</h4><p>Compare footfalls against the ground texture during starts, turns and stops. A planted foot drifting across the terrain exposes a mismatch between animation and travel speed.</p></div><div><h4>Interaction range</h4><p>A prompt should appear on entering range and disappear on exit. Foreground occlusion and eligibility to interact are separate decisions, even when both change during a single step.</p></div></div></aside>
 <div class="media-grid feature-grid">
 <figure class="media-figure video-figure wide">
 <div class="video-shell">
@@ -700,7 +700,7 @@
 <div class="section-heading">
 <h2>Interface &amp; Data Design</h2>
 <p>Runtime HUD screens, sample metric charts, and a high-fidelity interactive UI concept.</p>
-</div>
+</div><aside class="method23" id="method-game-systems"><div class="m23title">Design decisions</div><div class="m23cols"><div><h4>Heads-up display</h4><p>Stable positions make frequently checked values easier to locate. Numbers give exact quantities, bars show relative change and brief prompts mark events.</p></div><div><h4>Reading a dashboard</h4><p>A current value gains context from its history. Check units and time span before comparing curves. The gallery distinguishes a running build, example data and a design study.</p></div></div></aside>
 <div class="media-grid">
 <figure class="media-figure">
 <button aria-label="Enlarge: Real-time scene runtime capture" class="zoom-trigger" data-zoom-alt="Real-time scene runtime capture" data-zoom-image="assets/media/realtime-scene.webp?v=full7" type="button">
@@ -735,7 +735,7 @@
 <div class="section-heading">
 <h2>Character &amp; Prop Studies</h2>
 <p>Three 3D previews examining character proportions, interior furniture, and garment materials.</p>
-</div>
+</div><aside class="method23" id="method-models"><div class="m23title">Design decisions</div><div class="m23cols"><div><h4>Silhouette and scale</h4><p>For characters, look at body proportions, balance and limb silhouettes. For furniture, compare supports and relative dimensions. Small previews reveal which shapes remain legible at a distance.</p></div><div><h4>Cloth and light</h4><p>Folds change surface orientation. Roughness changes the spread of highlights. Comparing lit and shaded areas separates the contribution of geometry from surface finish.</p></div></div></aside>
 <div class="model-grid">
 <figure class="media-figure model">
 <button aria-label="Enlarge: Fantasy character model preview" class="zoom-trigger" data-zoom-alt="Fantasy character model preview" data-zoom-image="assets/media/model-01.webp?v=full7" type="button">
