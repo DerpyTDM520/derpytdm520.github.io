@@ -1,74 +1,58 @@
 (()=>{
-const box=document.querySelector('#show18');
-if(!box)return;
-const scenes=[...box.querySelectorAll('.scene18')],tabs=[...box.querySelectorAll('.picks18 button')],videos=scenes.map(s=>s.querySelector('video')),toggle=box.querySelector('#toggle18'),prevBtn=box.querySelector('#prev18'),nextBtn=box.querySelector('#next18'),track=box.querySelector('.track18 i'),zh=document.documentElement.lang.startsWith('zh');
-const reduced={get matches(){return !document.body.classList.contains('fx-on21')}};
-let automatic=true,current=0,want=!reduced.matches&&!navigator.connection?.saveData,visible=true,cycleTimer=0;
-function clearCycle(){if(cycleTimer){clearTimeout(cycleTimer);cycleTimer=0;}}
-function scheduleCycle(){
- clearCycle();
- if(!automatic||reduced.matches||document.fullscreenElement||!want||!visible||document.hidden||document.body.classList.contains('fx-paused20'))return;
- const v=videos[current];
- const dur=Number.isFinite(v.duration)&&v.duration>3?Math.max(v.duration*1000,16000):32000;
- cycleTimer=setTimeout(()=>select(current+1,false),dur);
-}
+const box=document.querySelector('#show18'),slides=[...box.querySelectorAll('.scene18')],buttons=[...box.querySelectorAll('.picks18 button')],zh=document.documentElement.lang.startsWith('zh'),q=s=>box.querySelector(s),toggle=q('#toggle18'),track=q('.track18 i'),lang=document.querySelector('.nav16 .language');
+const auto=()=>document.body.classList.contains('fx-on21')&&!navigator.connection?.saveData;
+let current=0,want=auto(),visible=false,manual=false,timer;
+const video=()=>slides[current].querySelector('video');
 function render(){
- const v=videos[current];
- toggle.textContent=v.paused?'▶':'Ⅱ';
- toggle.setAttribute('aria-label',v.paused?(zh?'播放':'Play'):(zh?'暂停':'Pause'));
- track.style.transform='scaleX('+(v.duration?Math.min(1,v.currentTime/v.duration):0)+')';
+ const v=video(),paused=!v||v.paused;
+ toggle.hidden=!v;track.parentElement.hidden=!v;
+ toggle.dataset.state=paused?'play':'pause';
+ toggle.title=paused?(zh?'播放':'Play'):(zh?'暂停':'Pause');
+ toggle.setAttribute('aria-label',toggle.title);
+ track.style.transform='scaleX('+(v?.currentTime/v?.duration||0)+')';
 }
 function sync(){
- const v=videos[current];
- if(want&&visible&&!document.hidden){
-  v.muted=true;
-  v.preload='auto';
-  const p=v.play();
-  if(p&&typeof p.catch==='function')p.catch(render);
-  scheduleCycle();
- }else{
-  v.pause();
-  clearCycle();
- }
- render();
+ clearTimeout(timer);
+ const v=video();
+ if(visible&&want&&!document.hidden){
+ if(v){v.muted=true;v.play().catch(render)}
+ if(!manual&&auto())timer=setTimeout(()=>select(current+1,false),Math.max(16000,(v?.duration||16)*1000))
+ }else v?.pause();
+ render()
 }
-function select(i,manual=true){
- const next=((i%scenes.length)+scenes.length)%scenes.length;
- if(manual)automatic=false;
- videos[current].pause();
- current=next;
- scenes.forEach((s,k)=>{s.hidden=next!==k;tabs[k].setAttribute('aria-pressed',String(k===next))});
- if(videos[next].readyState>=1)videos[next].currentTime=0;
- want=manual||(!reduced.matches&&!navigator.connection?.saveData);
- const lang=document.querySelector('.nav16 .language');
- if(lang)lang.href=(zh?'index.html':'zh.html')+(next?'?show='+next:'');
- sync();
+function select(i,click=true){
+ if(click)manual=true;
+ video()?.pause();current=(i+slides.length)%slides.length;
+ slides.forEach((s,k)=>{s.hidden=k!==current;buttons[k].setAttribute('aria-pressed',String(k===current))});
+ const key=slides[current].dataset.key;
+ lang.href=(zh?'index.html':'zh.html')+(key==='0'?'':'?show='+key);
+ q('#count22').textContent=String(current+1).padStart(2,'0')+' / '+slides.length;
+ want=click||auto();sync();
+ if(click&&innerWidth<=900)q('.stage22').scrollIntoView({block:'start',behavior:'instant'})
 }
-tabs.forEach((t,i)=>{
- const v=videos[i];
- t.onclick=()=>select(i,true);
- t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(i+(e.key==='ArrowLeft'?-1:1),true);tabs[current].focus()}};
- for(const event of ['play','pause','timeupdate','loadedmetadata'])v.addEventListener(event,()=>{render();if(event==='loadedmetadata'&&i===current)scheduleCycle()});
- const fullBtn=scenes[i].querySelector('.full18');
- if(fullBtn)fullBtn.onclick=async()=>{
-  automatic=false;clearCycle();want=true;sync();v.controls=true;
-  try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else location.assign(v.src)}catch{location.assign(v.src)}
+buttons.forEach((b,i)=>{
+ b.onclick=()=>select(i);
+ b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(i+(e.key==='ArrowLeft'?-1:1));buttons[current].focus({preventScroll:true})}};
+ const v=slides[i].querySelector('video');
+ if(v)for(const ev of ['play','pause','timeupdate','loadedmetadata'])v.addEventListener(ev,()=>{if(i===current){render();if(ev==='loadedmetadata'&&!manual)sync()}});
+ slides[i].querySelector('.full18').onclick=async()=>{
+ manual=true;clearTimeout(timer);
+ if(!v){window.open(slides[i].querySelector('img').src,'_blank','noopener');return}
+ want=true;sync();v.controls=true;
+ try{if(v.requestFullscreen)await v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else location.assign(v.src)}catch{location.assign(v.src)}
  };
- v.addEventListener('webkitendfullscreen',()=>v.controls=false);
+ v?.addEventListener('webkitendfullscreen',()=>v.controls=false);
 });
-if(prevBtn)prevBtn.onclick=()=>select(current-1,true);
-if(nextBtn)nextBtn.onclick=()=>select(current+1,true);
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){videos[current].controls=false;want=!videos[current].paused;sync()}});
-toggle.onclick=()=>{automatic=false;want=videos[current].paused;sync()};
+q('#prev18').onclick=()=>select(current-1);q('#next18').onclick=()=>select(current+1);
+toggle.onclick=()=>{manual=true;want=video().paused;sync()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&video()){video().controls=false;want=!video().paused}});
 document.addEventListener('visibilitychange',sync);
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(box);
-window.addEventListener('fx-toggle20',()=>{want=!reduced.matches;sync()});
-box.onpointermove=e=>{if(e.pointerType==='mouse')box.style.setProperty('--spot',63+7*e.clientX/innerWidth+'%')};
+window.addEventListener('fx-toggle20',()=>{want=auto();sync()});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(q('.stage22'));
 const key=new URLSearchParams(location.search).get('show');
-if(key!==null && /^[0-4]$/.test(key))select(Number(key),false);
-else sync();
+manual=key!==null;
+select(Math.max(0,slides.findIndex(s=>s.dataset.key===key)),false)
 })();
-
 (()=>{
 const root=document.querySelector('#show18');
 if(!root)return;
